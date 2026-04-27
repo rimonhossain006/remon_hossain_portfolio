@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MD. Rimon Hossain — Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --red: #8b1a1a;
+        --red-dark: #6b1313;
+        --red-nav: #7a1010;
+        --red-light: #c0392b;
+        --text: #222;
+        --muted: #555;
+        --light: #f5f5f5;
+        --border: #ddd;
+        --link: #8b1a1a;
+      }
+
+      body {
+        font-family: "Source Sans 3", sans-serif;
+        color: var(--text);
+        background: #fff;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      /* ── TOP HEADER BAR ── */
+      .site-header {
+        background: #fff;
+        border-bottom: 3px solid var(--red);
+        padding: 0.8rem 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .site-logo {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        text-decoration: none;
+      }
+      .logo-gear {
+        width: 54px;
+        height: 54px;
+        background: var(--red);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: #fff;
+      }
+      .logo-text .univ {
+        font-family: "Merriweather", serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--red);
+        display: block;
+      }
+      .logo-text .dept {
+        font-size: 0.75rem;
+        color: var(--muted);
+        display: block;
+      }
+      .header-slash {
+        font-size: 2rem;
+        color: var(--border);
+        font-weight: 300;
+      }
+
+      /* ── NAV BAR ── */
+      nav {
+        background: var(--red-nav);
+      }
+      .nav-inner {
+        display: flex;
+        justify-content: flex-end;
+        padding: 0 2.5rem;
+      }
+      nav a {
+        display: inline-block;
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.85rem 1.1rem;
+        transition: background 0.18s;
+      }
+      nav a:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      /* ── MAIN LAYOUT ── */
+      .page-wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem 4rem;
+      }
+
+      /* ── PROFILE HEADER ── */
+      .profile-header {
+        margin-bottom: 2rem;
+      }
+      .profile-name {
+        font-family: "Merriweather", serif;
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: var(--red);
+        margin-bottom: 0.15rem;
+      }
+      .profile-role {
+        font-size: 0.85rem;
+        color: var(--red-light);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      /* ── TWO COLUMN LAYOUT ── */
+      .profile-body {
+        display: grid;
+        grid-template-columns: 310px 1fr;
+        gap: 3rem;
+        align-items: start;
+      }
+
+      /* ── LEFT ── */
+      .photo-placeholder {
+        width: 100%;
+        height: 330px;
+        background: #e8e8e8;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        color: #999;
+        font-size: 0.8rem;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+      }
+      .photo-placeholder .icon {
+        font-size: 3.5rem;
+      }
+
+      .left-section {
+        margin-bottom: 1.8rem;
+      }
+      .left-section-title {
+        font-family: "Merriweather", serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--red);
+        padding-bottom: 0.35rem;
+        border-bottom: 2px solid var(--red);
+        margin-bottom: 0.9rem;
+      }
+      .left-section ul {
+        list-style: none;
+      }
+      .left-section li {
+        margin-bottom: 0.35rem;
+      }
+      .left-section a {
+        color: var(--link);
+        font-size: 0.87rem;
+        text-decoration: none;
+      }
+      .left-section a:hover {
+        text-decoration: underline;
+      }
+
+      /* ── RIGHT ── */
+      /* Profile Details Box */
+      .details-box {
+        border: 1px solid var(--border);
+        margin-bottom: 2rem;
+      }
+      .box-title {
+        font-family: "Merriweather", serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--red);
+        padding: 0.7rem 1.2rem;
+        border-bottom: 1px solid var(--border);
+        background: #fafafa;
+      }
+      .details-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .details-table tr {
+        border-bottom: 1px solid #eee;
+      }
+      .details-table tr:last-child {
+        border-bottom: none;
+      }
+      .details-table td {
+        padding: 0.65rem 1.2rem;
+        font-size: 0.87rem;
+        vertical-align: top;
+      }
+      .details-table td:first-child {
+        font-weight: 700;
+        color: var(--red);
+        width: 120px;
+      }
+      .details-table td:last-child {
+        color: var(--muted);
+      }
+      .details-table a {
+        color: var(--link);
+        text-decoration: none;
+      }
+      .details-table a:hover {
+        text-decoration: underline;
+      }
+      .status-active {
+        color: #2e7d32;
+        font-weight: 600;
+      }
+
+      /* Socials Box */
+      .socials-box {
+        border: 1px solid var(--border);
+        margin-bottom: 2rem;
+      }
+      .socials-list {
+        padding: 0.8rem 1.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .social-item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.87rem;
+        color: var(--link);
+        text-decoration: none;
+      }
+      .social-item:hover {
+        text-decoration: underline;
+      }
+
+      /* Right sections */
+      .right-section {
+        margin-bottom: 2.2rem;
+      }
+      .right-section-title {
+        font-family: "Merriweather", serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--red);
+        padding-bottom: 0.4rem;
+        border-bottom: 2px solid var(--red);
+        margin-bottom: 1.1rem;
+      }
+      .about-text {
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.85;
+      }
+
+      /* Education */
+      .edu-item {
+        padding-left: 1rem;
+        border-left: 3px solid var(--red);
+        margin-bottom: 1rem;
+      }
+      .edu-degree {
+        font-weight: 700;
+        font-size: 0.92rem;
+        color: var(--text);
+      }
+      .edu-school {
+        font-size: 0.87rem;
+        color: var(--muted);
+      }
+      .edu-year {
+        font-size: 0.82rem;
+        color: var(--red-light);
+        font-style: italic;
+      }
+
+      /* Awards */
+      .award-item {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+      }
+      .award-badge {
+        background: var(--red);
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 0.25rem 0.6rem;
+        white-space: nowrap;
+        margin-top: 3px;
+      }
+      .award-name {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--text);
+      }
+      .award-sub {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      /* Research tags */
+      .interests-list {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .interest-tag {
+        background: #fdf1f1;
+        border: 1px solid #e8c0c0;
+        color: var(--red);
+        font-size: 0.8rem;
+        padding: 0.3rem 0.85rem;
+      }
+
+      /* Publication links */
+      .pub-links {
+        display: flex;
+        gap: 1.2rem;
+        flex-wrap: wrap;
+      }
+      .pub-links a {
+        color: var(--link);
+        font-size: 0.87rem;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .pub-links a::before {
+        content: "↗ ";
+      }
+      .pub-links a:hover {
+        text-decoration: underline;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--red-nav);
+        color: rgba(255, 255, 255, 0.75);
+        text-align: center;
+        padding: 1.1rem;
+        font-size: 0.78rem;
+      }
+      footer a {
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 720px) {
+        .profile-body {
+          grid-template-columns: 1fr;
+        }
+        .nav-inner {
+          justify-content: flex-start;
+          flex-wrap: wrap;
+        }
+        .site-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5rem;
+        }
+        .header-slash {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="site-header">
+      <a href="#" class="site-logo">
+        <div class="logo-gear">⚙</div>
+        <div class="logo-text">
+          <span class="univ">North South University</span>
+          <span class="dept"
+            >Department of Civil &amp; Environmental Engineering</span
+          >
+        </div>
+      </a>
+      <div class="header-slash">/</div>
+    </header>
+
+    <!-- NAV -->
+    <nav>
+      <div class="nav-inner">
+        <a href="#about">About Me</a>
+        <a href="#education">Education</a>
+        <a href="#research">Research</a>
+        <a href="#awards">Awards</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- PAGE -->
+    <div class="page-wrap">
+      <div class="profile-header">
+        <div class="profile-name">MD. Rimon Hossain</div>
+        <div class="profile-role">Undergraduate Student</div>
+      </div>
+
+      <div class="profile-body">
+        <!-- ── LEFT ── -->
+        <div class="profile-left">
+          <!-- Photo -->
+          <!-- <div class="photo-placeholder">
+          <span class="icon">👤</span>
+          <span>Profile Photo</span>
+          <span style="font-size:0.7rem;color:#bbb;">Replace with your image</span>
+        </div> -->
+          <img
+            src="./img/rimon-bashar.jpeg"
+            alt="MD. Rimon Hossain"
+            style="
+              width: 100%;
+              height: 330px;
+              object-fit: cover;
+              border: 1px solid #ddd;
+            "
+          />
+
+          <!-- Quick Links -->
+          <div class="left-section">
+            <div class="left-section-title">Quick Links</div>
+            <ul>
+              <li><a href="#about">→ About Me</a></li>
+              <li><a href="#education">→ Education</a></li>
+              <li><a href="#research">→ Research Interests</a></li>
+              <li><a href="#awards">→ Awards</a></li>
+              <li><a href="#publications">→ Publications</a></li>
+            </ul>
+          </div>
+        </div>
+        <!-- /LEFT -->
+
+        <!-- ── RIGHT ── -->
+        <div class="profile-right">
+          <!-- Profile Details -->
+          <div class="details-box">
+            <div class="box-title">Profile details</div>
+            <table class="details-table">
+              <tr>
+                <td>Address:</td>
+                <td>Basundhara R/A, C Block,<br />Dhaka, Bangladesh</td>
+              </tr>
+              <tr>
+                <td>Phone:</td>
+                <td><a href="tel:+8801907899735">01907899735</a></td>
+              </tr>
+              <tr>
+                <td>Email:</td>
+                <td>
+                  <a href="mailto:rimon.hossain@northsouth.edu"
+                    >rimon.hossain@northsouth.edu</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Department:</td>
+                <td>Civil &amp; Environmental Engineering (CEE)</td>
+              </tr>
+              <tr>
+                <td>Status:</td>
+                <td><span class="status-active">Active</span></td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Socials -->
+          <div class="socials-box">
+            <div class="box-title">Socials</div>
+            <div class="socials-list">
+              <a
+                href="https://www.facebook.com/rimonn.bashar"
+                class="social-item"
+                >📘 &nbsp;Facebook</a
+              >
+              <a
+                href="https://www.linkedin.com/in/rimon-bashar?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                class="social-item"
+                >💼 &nbsp;LinkedIn</a
+              >
+            </div>
+          </div>
+
+          <!-- About Me -->
+          <div id="about" class="right-section">
+            <div class="right-section-title">About Me</div>
+            <p class="about-text">
+              I am MD. Rimon Hossain, an undergraduate student pursuing a
+              Bachelor of Science in Civil and Environmental Engineering at
+              North South University, Dhaka, Bangladesh. I enrolled in the
+              program in Spring 2023 and am currently advancing my knowledge in
+              engineering fundamentals, environmental systems, and sustainable
+              infrastructure design.
+              <br /><br />
+              My academic interests are driven by a commitment to applying
+              engineering principles to solve real-world environmental and
+              structural challenges. I welcome research collaborations,
+              internship opportunities, and academic discussions that help
+              deepen my expertise in the field.
+            </p>
+          </div>
+
+          <!-- Education -->
+          <div id="education" class="right-section">
+            <div class="right-section-title">Education</div>
+            <div class="edu-item">
+              <div class="edu-degree">
+                Bachelor of Science — Civil and Environmental Engineering (CEE)
+              </div>
+              <div class="edu-school">
+                North South University, Dhaka, Bangladesh
+              </div>
+              <div class="edu-year">Spring 2023 — Present</div>
+            </div>
+          </div>
+
+          <!-- Research Interests -->
+          <div id="research" class="right-section">
+            <div class="right-section-title">Research Interests</div>
+            <ul class="interests-list">
+              <li class="interest-tag">Sustainable Infrastructure</li>
+              <li class="interest-tag">Environmental Engineering</li>
+              <li class="interest-tag">Water Resources</li>
+              <li class="interest-tag">Structural Analysis</li>
+            </ul>
+          </div>
+
+          <!-- Work Experience -->
+          <div class="right-section">
+            <div class="right-section-title">Work Experience</div>
+            <p
+              style="
+                font-size: 0.87rem;
+                color: var(--muted);
+                font-style: italic;
+              "
+            >
+              No work experience listed yet.
+            </p>
+          </div>
+
+          <!-- Awards -->
+          <div id="awards" class="right-section">
+            <div class="right-section-title">Awards</div>
+            <div class="award-item">
+              <span class="award-badge">2019</span>
+              <div>
+                <div class="award-name">
+                  National Creative Talent Exploration Competition
+                </div>
+                <div class="award-sub">National Level Recognition · 2019</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publications -->
+          <div id="publications" class="right-section">
+            <div class="right-section-title">Publication Search</div>
+            <div class="pub-links">
+              <a href="https://scholar.google.com" target="_blank"
+                >Google Scholar</a
+              >
+              <a href="https://www.researchgate.net" target="_blank"
+                >ResearchGate</a
+              >
+              <a href="https://www.academia.edu" target="_blank"
+                >Academia.edu</a
+              >
+            </div>
+          </div>
+
+          <!-- Selected Publications -->
+          <div class="right-section">
+            <div class="right-section-title">Selected Publications</div>
+            <p
+              style="
+                font-size: 0.87rem;
+                color: var(--muted);
+                font-style: italic;
+              "
+            >
+              No publications yet.
+            </p>
+          </div>
+        </div>
+        <!-- /RIGHT -->
+      </div>
+    </div>
+
+    <footer id="contact">
+      <p>
+        © 2024 MD. Rimon Hossain &nbsp;·&nbsp; North South University
+        &nbsp;·&nbsp;
+        <a href="mailto:rimon.hossain@northsouth.edu"
+          >rimon.hossain@northsouth.edu</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>
